@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 class UserProfileModel extends ChangeNotifier {
@@ -53,5 +54,4 @@ class UserProfileModel extends ChangeNotifier {
     _isOnline = false;
     _hobbies = ['Programação', 'Literatura'];
     notifyListeners();
-  }
-}
+  }}

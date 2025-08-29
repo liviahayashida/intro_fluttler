@@ -152,7 +152,6 @@ class _SimpleChangeNotifierExampleState
               ),
 
               const SizedBox(height: 20),
-
               // Card dos hobbies
               Card(
                 child: Padding(
