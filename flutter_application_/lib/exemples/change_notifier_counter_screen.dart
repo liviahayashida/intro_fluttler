@@ -1,5 +1,109 @@
 import 'package:flutter/material.dart';
 
+// Modelo separado
+class UserProfileModel extends ChangeNotifier {
+  String _name = 'Daniel';
+  int _age = 22;
+  String _email = 'daniel@gmail.com';
+  bool _isOnline = false;
+  List<String> _hobbies = ['Programação', 'Literatura'];
+
+  String get name => _name;
+  int get age => _age;
+  String get email => _email;
+  bool get isOnline => _isOnline;
+  List<String> get hobbies => List.unmodifiable(_hobbies);
+
+  void updateName(String newName) {
+    _name = newName;
+    notifyListeners();
+  }
+
+  void updateAge(int newAge) {
+    _age = newAge;
+    notifyListeners();
+  }
+
+  void updateEmail(String newEmail) {
+    _email = newEmail;
+    notifyListeners();
+  }
+
+  void toggleOnlineStatus() {
+    _isOnline = !_isOnline;
+    notifyListeners();
+  }
+
+  void addHobby(String hobby) {
+    if (!_hobbies.contains(hobby)) {
+      _hobbies.add(hobby);
+      notifyListeners();
+    }
+  }
+
+  void removehobby(String hobby) {
+    _hobbies.remove(hobby);
+    notifyListeners();
+  }
+
+  void reset() {
+    _name = 'Daniel';
+    _age = 22;
+    _email = 'daniel@gmail.com';
+    _isOnline = false;
+    _hobbies = ['Programação', 'Literatura'];
+    notifyListeners();
+  }
+}
+
+// Widget correto
+class ChangeNotifierCounterScreen extends StatefulWidget {
+  const ChangeNotifierCounterScreen({super.key});
+
+  @override
+  State<ChangeNotifierCounterScreen> createState() => _ChangeNotifierCounterScreenState();
+}
+
+class _ChangeNotifierCounterScreenState extends State<ChangeNotifierCounterScreen> {
+  final UserProfileModel _userModel = UserProfileModel();
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _hobbyController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    _nameController.text = _userModel.name;
+  }
+
+  @override
+  void dispose() {
+    _userModel.dispose();
+    _nameController.dispose();
+    _hobbyController.dispose();
+    super.dispose();
+  }
+
+  void _updateName() {
+    if (_nameController.text.isNotEmpty) {
+      _userModel.updateName(_nameController.text);
+    }
+  }
+
+  void _addHobby() {
+    if (_hobbyController.text.isNotEmpty) {
+      _userModel.addHobby(_hobbyController.text);
+      _hobbyController.clear();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // ...seu código do build permanece igual...
+  }
+}
+
+
+
 class ChangeNotifierCounterScreen extends StatefulWidget {
   const ChangeNotifierCounterScreen({super.key});
 
@@ -322,4 +426,6 @@ class UserProfileModel extends ChangeNotifier {
       ),
     );
   }
+
+  void removeHobby(String hobby) {}
 }

@@ -1,18 +1,25 @@
 import 'package:flutter/material.dart';
-// import 'package:flutter_application_/pages/counter_screen_page.dart';
-import 'package:flutter_application_/pages/home_screen.dart';
+// import 'package:flutter_application_/pages/home_screen.dart';
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
- // retorno de um dos widgets
+import 'pages/home_screen.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: HomeScreen(),
-        ),
+    return MaterialApp(
+      title: 'Flutter Demo',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        useMaterial3: true,
       ),
+      home: const HomeScreen(),
     );
   }
 }

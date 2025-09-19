@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_/exemples/user_controller.dart';
+// import 'package:flutter_application_/exemples/user_controller.dart';
+import 'package:flutter_hardware_resources/exemples/change_notifier_counter_screen.dart';
 
 /// Classe modelo usando ChangeNotifier para gerenciar estado complexo
 /// ChangeNotifier permite notificar múltiplos listeners sobre mudanças
