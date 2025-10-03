@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_/material_app.dart';
+// import 'package:flutter_application_/pages/home_screen.dart';
+import 'package:flutter_hardware_resources/pages/home_screen.dart' show HomeScreen;
 
-void main() { //executa a aplicação
-  runApp(const MainApp()); // classe principal
+
+
+void main() {
+  runApp(const MainApp());
 }
 
 class MainApp extends StatelessWidget {
@@ -10,6 +13,9 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialAppWidget(); 
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: HomeScreen(),
+    );
   }
 }
